@@ -1,30 +1,98 @@
-import React from "react";
-import { Col, Container, Row } from "react-bootstrap";
-import ContactForm from "../components/ContactForm";
-// import ContactFormSubmit from "../components/ContactFormSubmit";
+import React, { useState } from "react";
+import { profile } from "../data/site";
+import { usePageTitle } from "../components/Layout";
+import { Eyebrow } from "../components/Sections";
+
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 const Contact = () => {
+	usePageTitle("Contact");
+	const [form, setForm] = useState({ name: "", email: "", message: "" });
+	const [error, setError] = useState("");
+
+	const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+	// Native submit to FormSubmit; only block it when a field is invalid.
+	const onSubmit = (e) => {
+		if (!form.name.trim() || !form.message.trim()) {
+			e.preventDefault();
+			setError("Please add your name and a message.");
+		} else if (!emailOk(form.email)) {
+			e.preventDefault();
+			setError("That email address doesn't look right. Check it and try again.");
+		} else {
+			setError("");
+		}
+	};
+
 	return (
-		<Container className="py-5" id="contact">
-			<h2 className="py-4 text-center">Contact</h2>
-			<Row className="text-center contact-row pt-3">
-				<Col md={6}>
-					<h3 className="text-center py-3">Reach Out</h3>
-					<p className="py-3">
-						Need help getting your website off the ground? Want to chat with
-						someone who can help design and implement your full stack
-						application to make a robust website?
+		<section className="container section page-top contact">
+			<div>
+				<Eyebrow>Contact</Eyebrow>
+				<h1>Get in touch</h1>
+				{/* COPY */}
+				<p className="lede">
+					Questions about a project, an internship, or something you're building?
+					Send a note and I'll reply as soon as I can.
+				</p>
+				<p className="contact-links">
+					<a href={profile.links.linkedin}>LinkedIn</a>
+					<a href={profile.links.github}>GitHub</a>
+				</p>
+			</div>
+
+			<form
+				className="contact-form"
+				action="https://formsubmit.co/8b99b88dee7cf12a8ddd537aa2fa9861"
+				method="POST"
+				onSubmit={onSubmit}
+				noValidate
+			>
+				<label htmlFor="cf-name">Name</label>
+				<input
+					id="cf-name"
+					name="name"
+					autoComplete="name"
+					value={form.name}
+					onChange={onChange}
+					required
+				/>
+				<label htmlFor="cf-email">Email</label>
+				<input
+					id="cf-email"
+					type="email"
+					name="email"
+					autoComplete="email"
+					value={form.email}
+					onChange={onChange}
+					required
+				/>
+				<label htmlFor="cf-message">Message</label>
+				<textarea
+					id="cf-message"
+					name="message"
+					rows="6"
+					value={form.message}
+					onChange={onChange}
+					required
+				/>
+				<input type="hidden" name="_subject" value="Portfolio contact" />
+				<input
+					type="hidden"
+					name="_next"
+					value="https://ambrosewilkinson.com/#/thankyou"
+				/>
+				<input type="text" name="_honey" className="visually-hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+				{error && (
+					<p className="form-error" role="alert">
+						{error}
 					</p>
-					<p className="py-2">
-						Fill in the contact form below and I'll be quick to get back to you
-						with how I can make your project become a reality!
-					</p>
-				</Col>
-				<Col md={6}>
-					<ContactForm />
-				</Col>
-			</Row>
-		</Container>
+				)}
+				<button className="btn btn-solid" type="submit">
+					Send message
+				</button>
+			</form>
+		</section>
 	);
 };
 

@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# ambrosewilkinson.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portfolio of Ambrose Wilkinson: software engineer focused on wearable technology and AI.
 
-## Available Scripts
+Built with React (Create React App) and React Router, deployed to GitHub Pages.
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+```sh
+npm install
+npm start        # dev server at http://localhost:3000
+npm run build    # production build in build/
+npm run deploy   # build and publish to GitHub Pages
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Where the content lives
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+All copy lives in `src/data/`, not in the page components.
 
-### `npm test`
+| File | What it holds |
+| --- | --- |
+| `src/data/site.js` | Name, headline, intro, bio, links, education, skills |
+| `src/data/projects.js` | Every project and its case study |
+| `src/data/resume.js` | Experience and certificates for the Resume page |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Lines marked `COPY` are placeholders to rewrite.
 
-### `npm run build`
+## Add a project
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Put a screenshot in `src/assets/img/dev/` and import it at the top of `src/data/projects.js`.
+2. Add an object to the top of the `projects` array:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```js
+{
+	slug: "my-project",            // URL: /#/work/my-project
+	title: "My Project",
+	category: "Wearable",          // a filter appears once there are 2+ categories
+	featured: true,                // shows in "Selected work" on the home page (first 3)
+	outcome: "One line on what it does or proved.",
+	summary: "A short overview, used when there is no full case study yet.",
+	role: "What you did",
+	timeline: "Jan – Apr 2026",
+	stack: ["Python", "PyTorch"],
+	links: { live: "https://...", repo: "https://github.com/..." },
+	image: myProjectImage,
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+	// Optional case study. Each section appears only if filled in.
+	problem: "Who it's for and what wasn't working.",
+	prototype: "What you built and the key hardware/model choices.",
+	decision: "The one decision you want credit for.",
+	result: {
+		text: "What worked, what didn't, what's next.",
+		metrics: [{ label: "Latency", value: "40 ms" }], // real measurements only
+	},
+},
+```
 
-### `npm run eject`
+## Routing
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The site uses `HashRouter` so deep links work on GitHub Pages (`/#/work/lets-eat`).
+Plain `#anchor` links are read as routes, so in-page jumps use `scrollToId()` from
+`src/components/Layout.js`.

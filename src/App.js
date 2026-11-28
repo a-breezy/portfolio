@@ -1,122 +1,43 @@
-import React, { useState } from "react";
+import React from "react";
+import { HashRouter as Router, Navigate, Route, Routes } from "react-router-dom";
 
-// import Footer from "./components/Footer";
-import Nav from "./components/Nav";
-
-// page components
+import { Footer, Header, scrollToId } from "./components/Layout";
 import Home from "./pages/Home";
-import Contact from "./pages/Contact";
+import Work from "./pages/Work";
+import CaseStudy from "./pages/CaseStudy";
+import About from "./pages/About";
 import Resume from "./pages/Resume";
-import Projects from "./pages/Projects";
-import ThankYou from "./pages/ThankYou";
+import Contact from "./pages/Contact";
+import NotFound, { ThankYou } from "./pages/NotFound";
 
-import { ThemeProvider } from "react-bootstrap";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
-
+// HashRouter keeps deep links working on GitHub Pages.
 function App() {
-	const checkSession = () => {
-		if (sessionStorage.getItem("currentPage") === null) {
-			return "Home";
-		} else {
-			return sessionStorage.getItem("currentPage");
-		}
-	};
-	const [pages] = useState(["Home", "Contact", "Resume", "Projects"]);
-	const [currentPage, setCurrentPage] = useState(checkSession());
-	sessionStorage.setItem("currentPage", currentPage);
-
-	const projects = [
-		{
-			name: "Let's Eat",
-			description:
-				"A restaurant randomizer where users input their location and the Yelp Fusion API returns a random restaurant based on that location. The returned restaurant is then plotted on a Google Map, showing the user where to get their next meal!",
-			url: "https://a-breezy.github.io/LetsEat",
-			github: "https://github.com/a-breezy/LetsEat",
-			technologies: [
-				"HTML",
-				"JavaScript",
-				"CSS",
-				"Bulma",
-				"Polyfill.io",
-				"Google Maps API",
-				"Yelp Fusion API",
-				"Axios.js",
-				"CORS",
-				"Express.js",
-			],
-			image: "letsEat",
-		},
-		{
-			name: "MoodRng",
-			description:
-				"A mood-tracking web app where users log mood, diet, exercise, and sleep to find trends over time. Users create an account through a MySQL database, login, and log their data over time. The logged data is then graphed with D3.js, color-coding their mood based on their happiness. From there users are able to see what habits have brought the greatest happiness and maximise their joy!",
-			url: null,
-			github: "https://github.com/a-breezy/MoodRng",
-			technologies: [
-				"D3.js",
-				"JavaScript",
-				"Express.js",
-				"Express-Session",
-				"Handlebars.js",
-				"Express-Handlebars",
-				"MySQL2",
-				"Sequelize",
-				"Connect-session-sequelize",
-				"bcrypt",
-				"dotenv",
-			],
-			image: "moodRng",
-		},
-		{
-			name: "Kitchen Sink",
-			description:
-				"A web app for recipe creation and sharing. The MongoDB database allows users to seamlessly create new recipes and add new ingredients, which can later be searched. This enables users to find recipes based on whatever they have at hand, instead of having to go to the grocery store to buy ingredients.",
-			url: null,
-			github: "https://github.com/antger78/kitchen_sink",
-			technologies: [
-				"React.js",
-				"React Router",
-				"Express.js",
-				"GraphQL",
-				"MongoDB",
-				"Mongoose",
-				"Apollo GraphQL",
-				"bcrypt",
-				"JSON Web Token",
-				"Bootstrap/React Bootstrap",
-			],
-			image: "kitchenSink",
-		},
-	];
-
 	return (
-		<ThemeProvider breakpoints={["xxl", "xl", "lg", "md", "sm", "xs"]}>
-			<Router>
-				<Nav
-					pages={pages}
-					currentPage={currentPage}
-					setCurrentPage={setCurrentPage}
-				/>
-
-				<main>
-					<Routes>
-						<Route path="/" element={<Home projects={projects} />} />
-						<Route path="/contact" element={<Contact />} />
-						<Route path="/resume" element={<Resume />} />
-						<Route
-							path="/projects"
-							element={<Projects projects={projects} />}
-						/>
-						<Route path="thankyou" element={<ThankYou />} />
-
-						<Route path="*" element={<Home projects={projects} />} />
-					</Routes>
-				</main>
-			</Router>
-
-			{/* <Footer /> */}
-		</ThemeProvider>
+		<Router>
+			<button
+				type="button"
+				className="skip-link"
+				onClick={() => scrollToId("main")}
+			>
+				Skip to content
+			</button>
+			<Header />
+			<main id="main" tabIndex={-1}>
+				<Routes>
+					<Route path="/" element={<Home />} />
+					<Route path="/work" element={<Work />} />
+					<Route path="/work/:slug" element={<CaseStudy />} />
+					<Route path="/about" element={<About />} />
+					<Route path="/resume" element={<Resume />} />
+					<Route path="/contact" element={<Contact />} />
+					<Route path="/thankyou" element={<ThankYou />} />
+					{/* old URL */}
+					<Route path="/projects" element={<Navigate to="/work" replace />} />
+					<Route path="*" element={<NotFound />} />
+				</Routes>
+			</main>
+			<Footer />
+		</Router>
 	);
 }
 
