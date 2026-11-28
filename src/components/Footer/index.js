@@ -17,17 +17,17 @@ const Footer = () => {
 						<Container>
 							<Row className="align-items-center justify-content-center">
 								<Col xs="auto" className="text-center">
-									<a href="https://github.com/a-breezy">
+									<a href="https://github.com/a-breezy" aria-label="GitHub">
 										<i className="fa-brands fa-github-square fa-2x"></i>
 									</a>
 								</Col>
 								<Col xs="auto" className="text-center">
-									<a href="https://linkedin.com/in/ambrose-wilkinson/">
+									<a href="https://linkedin.com/in/ambrose-wilkinson/" aria-label="LinkedIn">
 										<i className="fa-brands fa-linkedin fa-2x"></i>
 									</a>
 								</Col>
 								<Col xs="auto" className="text-center">
-									<a href="https://twitter.com/a_breezy64">
+									<a href="https://twitter.com/a_breezy64" aria-label="Twitter">
 										<i className="fa-brands fa-twitter fa-2x"></i>
 									</a>
 								</Col>

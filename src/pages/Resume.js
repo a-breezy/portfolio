@@ -14,19 +14,19 @@ const Resume = () => {
 				<Col className="text-center mx-2">
 					<h4 className="mb-2">Ambrose Wilkinson</h4>
 					<p>
-						<a href="mailto: ambrose.wilkins@gmail.com">
+						<a href="mailto:ambrose.wilkins@gmail.com">
 							ambrose.wilkins@gmail.com
 						</a>{" "}
 						<a href="tel:2074515536">207.451.5536</a>
 						<br />
 						New York, NY 10024 Portfolio:{" "}
-						<a href="linkedin.com/in/ambrose-wilkinson">
+						<a href="https://linkedin.com/in/ambrose-wilkinson">
 							linkedin.com/in/ambrose-wilkinson
 						</a>
 						<br />
-						GitHub: <a href="github.com/a-breezy">github.com/a-breezy</a> |
+						GitHub: <a href="https://github.com/a-breezy">github.com/a-breezy</a> |
 						LinkedIn:{" "}
-						<a href="linkedin.com/in/ambrose-wilkinson">
+						<a href="https://linkedin.com/in/ambrose-wilkinson">
 							linkedin.com/in/ambrose-wilkinson
 						</a>
 					</p>
@@ -49,11 +49,11 @@ const Resume = () => {
 					<h6>Projects</h6>
 					<p className="text-start">
 						<span>Let’s Eat</span> || Repo:{" "}
-						<a href="github.com/a-breezy/LetsEat">
+						<a href="https://github.com/a-breezy/LetsEat">
 							github.com/a-breezy/LetsEat
 						</a>{" "}
-						|| Deployed:
-						<a href="a-breezy.github.io/LetsEat/">
+						|| Deployed:{" "}
+						<a href="https://a-breezy.github.io/LetsEat/">
 							a-breezy.github.io/LetsEat/
 						</a>{" "}
 						<br />
@@ -72,15 +72,15 @@ const Resume = () => {
 					</ul>
 					<p className="text-start">
 						<span>Save the Steer</span> || Repo:{" "}
-						<a href="github.com/a-breezy/save-the-steer">
+						<a href="https://github.com/a-breezy/save-the-steer">
 							github.com/a-breezy/save-the-steer
 						</a>{" "}
 						|| Deployed:{" "}
-						<a href="quiet-river-39422.herokuapp.com/">
+						<a href="https://quiet-river-39422.herokuapp.com/">
 							quiet-river-39422.herokuapp.com/
 						</a>
 						<br />
-						&emsp;A progressive web app to track you budget regardless of
+						&emsp;A progressive web app to track your budget regardless of
 						internet connectivity
 					</p>{" "}
 					<ul className="text-start">
@@ -95,11 +95,11 @@ const Resume = () => {
 					</ul>
 					<p className="text-start">
 						<span>Kitchen Sink</span> || Repo:{" "}
-						<a href="github.com/antger78/kitchen_sink">
+						<a href="https://github.com/antger78/kitchen_sink">
 							github.com/antger78/kitchen_sink
 						</a>{" "}
 						|| Deployed:{" "}
-						<a href="kitchen-sink.herokuapp.com/">
+						<a href="https://kitchen-sink.herokuapp.com/">
 							kitchen-sink.herokuapp.com/
 						</a>
 						<br />

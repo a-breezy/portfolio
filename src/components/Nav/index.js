@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Col, Container, Row } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 let homeBanner = require("../../assets/img/homepage/home-banner.jpg");
 let contactBanner = require("../../assets/img/homepage/contact-banner.jpg");
@@ -10,13 +10,21 @@ let projectsBanner = require("../../assets/img/homepage/projects-banner.jpg");
 const Nav = (props) => {
 	const { pages = [], currentPage, setCurrentPage } = props;
 	const [banner, setBanner] = useState(null);
-	const [linkColor, setLinkColor] = useState(null);
+	const [linkColor, setLinkColor] = useState("");
+	const { pathname } = useLocation();
+
+	// keep the active page in sync with the URL (direct loads, back/forward)
+	useEffect(() => {
+		const match = pages.find((page) => `/${page.toLowerCase()}` === pathname);
+		const next = match || (pathname === "/thankyou" ? "Contact" : pages[0]);
+		if (next && next !== currentPage) setCurrentPage(next);
+	}, [pathname, pages, currentPage, setCurrentPage]);
 
 	useEffect(() => {
 		if (currentPage === "Home") {
 			document.title = "Ambrose Wilkinson";
 			setBanner(homeBanner);
-			setLinkColor(null);
+			setLinkColor("");
 		} else {
 			document.title = currentPage;
 			if (currentPage === "Contact") {
@@ -25,14 +33,14 @@ const Nav = (props) => {
 			}
 			if (currentPage === "Resume") {
 				setBanner(resumeBanner);
-				setLinkColor(null);
+				setLinkColor("");
 			}
 			if (currentPage === "Projects") {
 				setBanner(projectsBanner);
 				setLinkColor("color-link");
 			}
 		}
-	}, [currentPage, setBanner, setLinkColor, linkColor]);
+	}, [currentPage]);
 
 	return (
 		<div
@@ -54,7 +62,7 @@ const Nav = (props) => {
 						</Link>
 					</Col>
 					<Col>
-						<nav expand="md" sticky="top" className="text-center p-4">
+						<nav className="text-center p-4">
 							<div className="navlinks align-items-center">
 								<Link
 									to="/contact"

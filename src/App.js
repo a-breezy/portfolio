@@ -50,7 +50,7 @@ function App() {
 		{
 			name: "MoodRng",
 			description:
-				"A mood-tracking web app where users log mood, diet, exercise, and sleep to find trends over time. Users create an accound through a MySQL database, login, and log their data over time. The logged data is then graphed with D3.js, color-coating their mood based on their happiness. From there users are able to see what habits have brought the greatest happiness and maximise their joy!",
+				"A mood-tracking web app where users log mood, diet, exercise, and sleep to find trends over time. Users create an account through a MySQL database, login, and log their data over time. The logged data is then graphed with D3.js, color-coding their mood based on their happiness. From there users are able to see what habits have brought the greatest happiness and maximise their joy!",
 			url: null,
 			github: "https://github.com/a-breezy/MoodRng",
 			technologies: [
@@ -71,7 +71,7 @@ function App() {
 		{
 			name: "Kitchen Sink",
 			description:
-				"A web app for recipe creation and sharing. The MongoDB database allows users to seemlessly create new recipes and add new ingredients, which can later be searched. This enables users to find recipes based on whatever they have at hand, instead of having to go to the grocery store to buy ingredients.",
+				"A web app for recipe creation and sharing. The MongoDB database allows users to seamlessly create new recipes and add new ingredients, which can later be searched. This enables users to find recipes based on whatever they have at hand, instead of having to go to the grocery store to buy ingredients.",
 			url: null,
 			github: "https://github.com/antger78/kitchen_sink",
 			technologies: [

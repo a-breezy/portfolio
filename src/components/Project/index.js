@@ -6,7 +6,7 @@ const Project = ({ projects }) => {
 	return (
 		<>
 			<div className="project">
-				<h3 className="text-center" key={name}>
+				<h3 className="text-center">
 					{name}
 				</h3>
 				<p>{description}</p>
@@ -26,8 +26,7 @@ const Project = ({ projects }) => {
 					<img
 						src={require(`../../assets/img/dev/${image}.png`)}
 						className="project-image"
-						alt={image}
-						key={image}
+						alt={`${name} project screenshot`}
 					/>
 				</a>
 			</div>

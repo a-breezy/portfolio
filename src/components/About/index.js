@@ -27,7 +27,7 @@ const About = () => {
 					As far as frontend frameworks go, I started by learning Handlebars.js
 					for templating and getting the skeleton together. I think I excel
 					greater with Reacts and the components that one creates there. I've
-					been using Bootsrap as well as React Bootstrap to help with creating
+					been using Bootstrap as well as React Bootstrap to help with creating
 					responsive designs.
 				</p>
 			</Col>

@@ -30,9 +30,7 @@ const ContactForm = (props) => {
 				setErrorMessage("");
 			}
 		}
-		if (!errorMessage) {
-			setFormState({ ...formState, [e.target.name]: e.target.value });
-		}
+		setFormState({ ...formState, [e.target.name]: e.target.value });
 	}
 
 	return (
@@ -48,6 +46,7 @@ const ContactForm = (props) => {
 					name="name"
 					className="input"
 					placeholder="Name"
+					aria-label="Name"
 					defaultValue={name}
 					onChange={handleChange}
 					required
@@ -59,6 +58,7 @@ const ContactForm = (props) => {
 					name="email"
 					className="input"
 					placeholder="Email"
+					aria-label="Email"
 					defaultValue={email}
 					onChange={handleChange}
 					required
@@ -69,6 +69,7 @@ const ContactForm = (props) => {
 					rows="5"
 					name="message"
 					placeholder="Your message here"
+					aria-label="Message"
 					className="input"
 					defaultValue={message}
 					onChange={handleChange}
@@ -80,6 +81,7 @@ const ContactForm = (props) => {
 				name="_next"
 				value="https://ambrosewilkinson.com/#/thankyou"
 			/>
+			{errorMessage && <p role="alert">{errorMessage}</p>}
 			<button type="submit">Send</button>
 		</form>
 	);

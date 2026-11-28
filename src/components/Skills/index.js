@@ -1,5 +1,5 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
+import { Row } from "react-bootstrap";
 
 const Skills = () => {
 	let skillsArray = [
@@ -46,11 +46,11 @@ const Skills = () => {
 		// 	<Row className="skills-projects">
 		<>
 			<h3 className="text-center">Skills</h3>
-			{skillsArray.map((skill, i) => {
+			{skillsArray.map((skill) => {
 				return (
 					<Row key={skill.name}>
 						<h4 className="text-center">{skill.name}</h4>
-						<ul className="technology-skills" key={(skill.skills, i)}>
+						<ul className="technology-skills">
 							{skill.skills.map((str) => {
 								return (
 									<li className="skill" key={str}>
