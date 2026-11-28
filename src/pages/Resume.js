@@ -174,6 +174,12 @@ const Resume = () => {
 					<br />
 					<h6>Education</h6>
 					<p className="text-start">
+						<span>The City College of New York (CUNY),</span>&emsp; NYC, USA
+						&emsp;Expected Jan 2028
+						<br />
+						Bachelor of Science in Computer Science
+					</p>
+					<p className="text-start">
 						<span>Columbia Fu Foundation School of Engineering,</span>
 						NYC, USA &emsp; Sept 2021 - Mar 2022
 						<br />
@@ -183,7 +189,7 @@ const Resume = () => {
 						<span>CUNY Hunter College,</span>&emsp; NYC, USA &emsp;Jan 2012 -
 						Jan 2016
 						<br />
-						Bachelor of Arts in Creative Writing and Sociology GPA: 3.7/4.0
+						Bachelor of Arts in English and Sociology GPA: 3.7/4.0
 						Graduated with Special Honors
 					</p>
 				</Col>

@@ -18,6 +18,12 @@ const About = () => {
 					Columbia University.
 				</p>
 				<p className="text-center">
+					I'm currently pursuing a B.S. in Computer Science at The City College
+					of New York, with expected graduation in January 2028. Before that, I
+					earned a degree in English and Sociology from Hunter College in New
+					York.
+				</p>
+				<p className="text-center">
 					I've got experience creating Express.js servers and deploying projects
 					to Heroku. As for databases and storage I've learnt NoSQL using
 					MongoDB as well as SQL with frameworks like Sequelize.js for modeling
