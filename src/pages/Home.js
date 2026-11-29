@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import projects from "../data/projects";
-import { profile } from "../data/site";
+import { exploring, profile } from "../data/site";
 import { scrollToId, usePageTitle } from "../components/Layout";
 import {
 	ContactBand,
@@ -24,6 +24,7 @@ const Home = () => {
 						{profile.role} · {profile.focus}
 					</Eyebrow>
 					<h1>{profile.headline}</h1>
+					<p className="mission">{profile.mission}</p>
 					<p className="lede">{profile.intro}</p>
 					<div className="actions">
 						<button
@@ -67,6 +68,17 @@ const Home = () => {
 					<h2>Education</h2>
 					<Education />
 				</div>
+			</section>
+
+			<section className="container section exploring">
+				<Eyebrow>Now exploring</Eyebrow>
+				<h2>{exploring.title}</h2>
+				<p className="lede">{exploring.text}</p>
+				<ul className="tags">
+					{exploring.tags.map((t) => (
+						<li key={t}>{t}</li>
+					))}
+				</ul>
 			</section>
 
 			<section className="container section">

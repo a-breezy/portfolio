@@ -7,6 +7,8 @@ export const profile = {
 	role: "Software Engineer",
 	focus: "Wearable technology & AI",
 	location: "New York, NY",
+	mission:
+		"Striving to help people live happier, healthier and longer by innovating at the intersection of technology and health.",
 	// COPY: hero statement
 	headline:
 		"Software engineer building at the intersection of wearable technology and AI.",
@@ -22,6 +24,13 @@ export const profile = {
 		linkedin: "https://www.linkedin.com/in/ambrose-wilkinson/",
 	},
 	resumePdf,
+};
+
+// "Now exploring" tile. Kept deliberately light on detail.
+export const exploring = {
+	title: "A tool for first responders",
+	text: "I'm developing a solution for first responders through the Zahn Innovation Center's incubator program at CCNY, starting Spring 2027. More to share as it takes shape.",
+	tags: ["Zahn Innovation Center", "Spring 2027"],
 };
 
 export const education = [

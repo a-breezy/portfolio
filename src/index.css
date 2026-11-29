@@ -147,6 +147,14 @@ a:hover {
 .muted {
 	color: var(--muted);
 }
+.mission {
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	font-style: italic;
+	border-left: 3px solid var(--accent);
+	padding-left: 1rem;
+	margin-block: 1.25rem;
+}
 .lede {
 	font-size: var(--step-1);
 	color: var(--muted);
@@ -317,6 +325,11 @@ main:focus {
 .work-row.is-flipped {
 	grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.1fr);
 	grid-template-areas: "num image text";
+}
+.work-row.no-image,
+.work-row.no-image.is-flipped {
+	grid-template-columns: 3.5rem minmax(0, 1fr);
+	grid-template-areas: "num text";
 }
 .work-num {
 	grid-area: num;
@@ -667,7 +680,8 @@ main:focus {
 	}
 
 	.work-row,
-	.work-row.is-flipped {
+	.work-row.is-flipped,
+	.work-row.no-image {
 		grid-template-columns: 2.5rem minmax(0, 1fr);
 		grid-template-areas:
 			"num text"

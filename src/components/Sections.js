@@ -6,7 +6,13 @@ export const Eyebrow = ({ children }) => <p className="eyebrow">{children}</p>;
 
 // One numbered row in the "Selected work" list.
 export const WorkRow = ({ project, index }) => (
-	<article className={index % 2 ? "work-row is-flipped" : "work-row"}>
+	<article
+		className={[
+			"work-row",
+			index % 2 ? "is-flipped" : "",
+			project.image ? "" : "no-image",
+		].join(" ")}
+	>
 		<span className="work-num">{String(index + 1).padStart(2, "0")}</span>
 		<div className="work-text">
 			<p className="meta">{project.category}</p>
