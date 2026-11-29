@@ -8,6 +8,7 @@ import CaseStudy from "./pages/CaseStudy";
 import About from "./pages/About";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
+import PulsePreview from "./pages/PulsePreview";
 import NotFound, { ThankYou } from "./pages/NotFound";
 
 // HashRouter keeps deep links working on GitHub Pages.
@@ -31,6 +32,7 @@ function App() {
 					<Route path="/resume" element={<Resume />} />
 					<Route path="/contact" element={<Contact />} />
 					<Route path="/thankyou" element={<ThankYou />} />
+					<Route path="/lab/pulse" element={<PulsePreview />} />
 					{/* old URL */}
 					<Route path="/projects" element={<Navigate to="/work" replace />} />
 					<Route path="*" element={<NotFound />} />

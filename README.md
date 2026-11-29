@@ -60,3 +60,32 @@ Lines marked `COPY` are placeholders to rewrite.
 The site uses `HashRouter` so deep links work on GitHub Pages (`/#/work/lets-eat`).
 Plain `#anchor` links are read as routes, so in-page jumps use `scrollToId()` from
 `src/components/Layout.js`.
+
+## Heart-rate data
+
+The Pulse watch face and R-R tile (preview at `/#/lab/pulse`) replay the data in
+`src/data/heart/heart.json`:
+
+```json
+{ "source": "simulated", "device": null, "recordedOn": null, "note": "...", "rr": [861, 874, ...] }
+```
+
+`source` is `"simulated"` or `"recorded"`; `rr` is a list of R-R intervals in ms.
+The label shown next to the data comes from this file: "Simulated data", or
+"Recorded on my <device> · <date>". The file ships with simulated values until a
+real recording is added.
+
+To use a real recording, export it from Garmin Connect (CSV or FIT; check Garmin's
+help for the current export steps) and run:
+
+```
+node scripts/prepare-heart-data.js my-export.csv --device "Garmin Instinct 2" --date 2026-11-29 --source recorded
+```
+
+The converter accepts a CSV with an R-R/IBI column in ms (`rr`, `rr_ms`, `ibi`,
+`ibi_ms`, `interval`), a CSV with timestamp + bpm samples (R-R is approximated as
+60000 / bpm and the note says so), or a JSON array of numbers. FIT files are
+binary and must first be converted to CSV with a separate tool. It drops R-R
+outside 300-2000 ms and successive jumps over 20%, trims to a 3-8 minute window
+(`--minutes`, default 5), rounds to integers, and prints a summary (counts, mean
+HR, RMSSD). Use `--out` to write somewhere other than `heart.json`.

@@ -9,6 +9,13 @@
 	--accent: #0f5f73;
 	--accent-ink: #ffffff;
 	--error: #a3261b;
+	--pulse: #c2334d;
+	--lcd-bg: #c8d0bc;
+	--lcd-ink: #1c231a;
+	--lcd-ghost: rgba(28, 35, 26, 0.1);
+	--case: #2c302d;
+	--case-hi: #4d534e;
+	--case-lo: #171a18;
 
 	--font-display: "Fraunces", Georgia, "Times New Roman", serif;
 	--font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -36,6 +43,13 @@
 		--accent: #6cc3d5;
 		--accent-ink: #0b1418;
 		--error: #ff8f80;
+		--pulse: #ff6b81;
+		--lcd-bg: #121810;
+		--lcd-ink: #b8d596;
+		--lcd-ghost: rgba(184, 213, 150, 0.1);
+		--case: #3a3f3b;
+		--case-hi: #666d67;
+		--case-lo: #1b1e1c;
 		color-scheme: dark;
 	}
 }

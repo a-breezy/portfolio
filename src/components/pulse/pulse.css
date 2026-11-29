@@ -1,0 +1,253 @@
+/* Pulse: watch face, ECG trace, R-R tile. Colors come from index.css tokens. */
+
+.pulse-label {
+	display: inline-block;
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+	color: var(--muted);
+	letter-spacing: 0.02em;
+}
+
+/* Watch */
+.watch {
+	margin: 0;
+	width: min(var(--watch-size, 320px), 100%);
+	min-width: 220px;
+	text-align: center;
+}
+.watch-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+}
+.watch figcaption {
+	margin-top: 0.5rem;
+}
+.wf-case {
+	fill: var(--case);
+	stroke: var(--case-lo);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+.wf-case-inner {
+	fill: none;
+	stroke: var(--case-hi);
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+.wf-screw {
+	fill: var(--case-lo);
+	stroke: var(--case-hi);
+	stroke-width: 1.5;
+}
+.wf-screw-slot {
+	stroke: var(--case-hi);
+	stroke-width: 1.5;
+}
+.wf-bezel {
+	fill: var(--case-lo);
+	stroke: var(--case-hi);
+	stroke-width: 2;
+}
+.wf-tick {
+	stroke: var(--case-hi);
+	stroke-width: 3;
+	stroke-linecap: butt;
+}
+.wf-lens {
+	fill: var(--lcd-bg);
+	stroke: var(--case-hi);
+	stroke-width: 2;
+}
+.wf-button {
+	fill: var(--case-lo);
+	stroke: var(--case-hi);
+	stroke-width: 1.5;
+}
+.wf-button-grip {
+	stroke: var(--case-hi);
+	stroke-width: 1.5;
+}
+.wf-lcd {
+	fill: var(--lcd-bg);
+}
+.wf-seg {
+	fill: transparent;
+}
+.wf-seg.wf-on,
+.wf-on {
+	fill: var(--lcd-ink);
+}
+.wf-ghost .wf-seg {
+	fill: var(--lcd-ghost);
+}
+.wf-small,
+.wf-tiny {
+	font-family: var(--font-mono);
+	font-weight: 700;
+	fill: var(--lcd-ink);
+}
+.wf-small {
+	font-size: 11px;
+}
+.wf-name {
+	letter-spacing: 1.2px;
+	font-size: 9.5px;
+}
+.wf-tiny {
+	font-size: 8px;
+	letter-spacing: 1px;
+}
+.wf-ghostline {
+	stroke: var(--lcd-ghost);
+	stroke-width: 1.5;
+}
+.wf-graph {
+	fill: none;
+	stroke: var(--lcd-ink);
+	stroke-width: 2;
+	stroke-linejoin: miter;
+}
+.wf-sub-ring {
+	fill: var(--lcd-bg);
+	stroke: var(--lcd-ink);
+	stroke-width: 3;
+}
+.wf-sub {
+	fill: none;
+	stroke: var(--lcd-ink);
+	stroke-width: 1;
+	stroke-dasharray: 2 3;
+}
+.wf-heart {
+	fill: var(--lcd-ink);
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.wf-pulse {
+	fill: none;
+	stroke: var(--lcd-ink);
+	stroke-width: 3;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.wf-pulse-go {
+	animation: wf-pulse 0.5s ease-out;
+}
+@keyframes wf-pulse {
+	from {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(1.22);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.wf-pulse-go {
+		animation: none;
+	}
+}
+
+/* ECG trace */
+.pulse-trace {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0.28;
+	pointer-events: none;
+}
+
+/* R-R tile */
+.rr-tile {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 1rem 1.1rem;
+	width: 100%;
+	max-width: 360px;
+}
+.rr-title {
+	margin: 0 0 0.6rem;
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+	font-weight: 500;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+.rr-bars {
+	display: block;
+	width: 100%;
+	height: 64px;
+}
+.rr-bar {
+	fill: var(--line);
+}
+.rr-bar-now {
+	fill: var(--pulse);
+}
+.rr-stats {
+	display: flex;
+	gap: 1.5rem;
+	margin: 0.75rem 0 0.6rem;
+}
+.rr-stats div {
+	margin: 0;
+}
+.rr-stats dt {
+	font-size: var(--step--1);
+	color: var(--muted);
+}
+.rr-stats dd {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: var(--step-2);
+	line-height: 1.2;
+	color: var(--ink);
+}
+.rr-stats small {
+	font-size: var(--step--1);
+	color: var(--muted);
+}
+
+/* Preview page */
+.pulse-stage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: 2.5rem 0;
+	overflow: hidden;
+	border-bottom: 1px solid var(--line);
+}
+.pulse-stage .pulse-trace-wrap {
+	position: absolute;
+	inset: 0;
+}
+.pulse-stage .watch {
+	position: relative;
+}
+.pulse-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1.5rem;
+	padding: 1.5rem 0 3rem;
+}
+.pulse-btn {
+	font: inherit;
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+	color: var(--ink);
+	background: transparent;
+	border: 1px solid var(--ink);
+	border-radius: 999px;
+	padding: 0.5rem 1.1rem;
+	cursor: pointer;
+}
+.pulse-btn:hover {
+	background: var(--surface);
+}
