@@ -30,6 +30,8 @@ export const education = [
 		degree: "B.S. Computer Science",
 		dates: "Expected January 2028",
 		status: "In progress",
+		// Coursework shown in the skills & coursework tile. Add terms when known.
+		courses: ["Machine Learning", "Algorithms", "Zahn Innovation Incubator"],
 	},
 	{
 		school: "Hunter College, New York",
